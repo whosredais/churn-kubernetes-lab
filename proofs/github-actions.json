@@ -1,0 +1,12 @@
+{
+  "repository": "whosredais/churn-kubernetes-lab",
+  "commit": "809708ff5031aea3dec8c5bebabd542ddb5f4425",
+  "url": "https://github.com/whosredais/churn-kubernetes-lab/actions/runs/50476103747",
+  "runId": 50476103747,
+  "conclusion": "success",
+  "testsPassed": 5,
+  "validationF1": 0.7216,
+  "testF1": 0.7081,
+  "baselineF1": 0.6957,
+  "decisionThreshold": 0.31
+}

@@ -1,0 +1,7 @@
+[OK] Fichier prétraité généré : C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\data\processed.csv
+[OK] Candidat entraîné : C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\models\candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[OK] Paramètres du scaler : C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\registry\train_stats.json
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\reports\metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_abf7e12a53c84b72bdeae88fcdd8eddd.joblib

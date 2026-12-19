@@ -1,0 +1,20 @@
+{
+  "before": {
+    "model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib",
+    "sha256": "c06db55bee9d07b663c7068c407311b0fb7c5ed141878f740f0e2b1c81f58b55",
+    "logs": 2
+  },
+  "after": {
+    "model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib",
+    "sha256": "c06db55bee9d07b663c7068c407311b0fb7c5ed141878f740f0e2b1c81f58b55",
+    "logs": 2
+  },
+  "oldUids": [
+    "f61c3f56-af33-4c56-abe7-e85f5e7f10e8",
+    "fb231b57-a732-4071-b7c4-d39c23611949"
+  ],
+  "newUids": [
+    "830fa11b-350c-4e92-b1a2-7de622e53feb",
+    "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+  ]
+}

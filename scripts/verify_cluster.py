@@ -72,6 +72,10 @@ class Forward:
         self.output.close()
 
 checks={}
+existing_namespace=k('get','namespace',NS,'--ignore-not-found','-o','json',record=False).stdout.strip()
+if existing_namespace:
+    label=json.loads(existing_namespace)['metadata'].get('labels',{}).get('app.kubernetes.io/part-of')
+    assert label=='churn-kubernetes-lab','Le namespace existe et n\'appartient pas à ce lab.'
 for name in ['namespace.yaml','configmap.yaml','secret.example.yaml','pvc.yaml']:
     apply(name)
 existing=k('get','job','churn-train','--ignore-not-found','-o','name',record=False).stdout.strip()
@@ -145,6 +149,9 @@ checks['modelAndLogsSurvivePodRecreation']=True
 # Le cluster utilise Calico : tester le trafic depuis deux namespaces distincts.
 for ns in [NS,'churn-mlops-denied']:
     if ns!=NS:
+        previous=k('get','namespace',ns,'--ignore-not-found','-o','json',record=False).stdout.strip()
+        if previous:
+            assert json.loads(previous)['metadata'].get('labels',{}).get('app.kubernetes.io/part-of')=='churn-kubernetes-lab','Namespace de test déjà utilisé par un autre projet.'
         create=k('create','namespace',ns,check=False)
         if create.returncode and 'AlreadyExists' not in create.stderr:raise RuntimeError(create.stderr)
         k('label','namespace',ns,'app.kubernetes.io/part-of=churn-kubernetes-lab','--overwrite')

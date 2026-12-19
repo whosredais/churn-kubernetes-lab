@@ -31,7 +31,7 @@ if ($Action -in @('Prepare','Deploy','Open')) {
         $running = $state.Host -eq 'Running' -and $state.APIServer -eq 'Running'
     }
     if (-not $running) {
-        M start --driver=docker --cpus=2 --memory=4096 --disk-size=10g --keep-context --embed-certs --cni=calico --kubernetes-version=v1.37.0
+        M start --driver=docker --cpus=2 --memory=4096 --disk-size=10g --keep-context --embed-certs --cni=calico --kubernetes-version=v1.37.0 --base-image=docker.io/kicbase/stable:v0.0.51
     }
     if ($Action -eq 'Prepare') { return }
 }

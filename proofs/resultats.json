@@ -1,0 +1,14 @@
+{
+  "trainingJobComplete": true,
+  "twoReplicasReady": true,
+  "pvcBound": true,
+  "modelName": "churn_model_v1",
+  "secretInjectedWithoutDisclosure": true,
+  "requiredVersions": true,
+  "predictionsOverService": true,
+  "invalidPayloadRejected": true,
+  "probesReturn503AndReadinessRemovesEndpoints": true,
+  "modelAndLogsSurvivePodRecreation": true,
+  "networkPolicyEnforced": true,
+  "driftReferenceAndSimulatedAlert": true
+}

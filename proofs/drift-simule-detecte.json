@@ -1,0 +1,26 @@
+{
+  "requests": 20,
+  "z_threshold": 2.5,
+  "features": {
+    "tenure_months": {
+      "mean_observed": 30.0,
+      "mean_train": 30.29861111111111,
+      "z": 0.017698600582821838,
+      "drift": false
+    },
+    "num_complaints": {
+      "mean_observed": 40.0,
+      "mean_train": 1.1388888888888888,
+      "z": 34.67931884369562,
+      "drift": true
+    },
+    "avg_session_minutes": {
+      "mean_observed": 34.31562499999999,
+      "mean_train": 34.315625,
+      "z": 5.90287824970035e-16,
+      "drift": false
+    }
+  },
+  "monitoring_token_configured": true,
+  "drift_detected": true
+}

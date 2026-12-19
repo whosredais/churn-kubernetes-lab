@@ -1,0 +1,1295 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "cni.projectcalico.org/containerID": "d969acc2e9096a55f55b11083fcd759c8b82e71e80df2754c6846c4f60dc680d",
+          "cni.projectcalico.org/podIP": "10.244.151.135/32",
+          "cni.projectcalico.org/podIPs": "10.244.151.135/32"
+        },
+        "creationTimestamp": "2026-12-19T10:48:50Z",
+        "generateName": "churn-api-7998cf7df6-",
+        "generation": 1,
+        "labels": {
+          "app": "churn-api",
+          "pod-template-hash": "7998cf7df6"
+        },
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "churn-api-7998cf7df6",
+            "uid": "57873c8e-cca0-4567-bad3-ba4bef59f722"
+          }
+        ],
+        "resourceVersion": "1135",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "MODEL_NAME",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "MODEL_NAME",
+                    "name": "churn-config"
+                  }
+                }
+              },
+              {
+                "name": "LOG_LEVEL",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "LOG_LEVEL",
+                    "name": "churn-config"
+                  }
+                }
+              },
+              {
+                "name": "MONITORING_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "MONITORING_TOKEN",
+                    "name": "churn-secret"
+                  }
+                }
+              }
+            ],
+            "image": "churn-api:v1",
+            "imagePullPolicy": "Never",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 30,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "api",
+            "ports": [
+              {
+                "containerPort": 8000,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/ready",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "192Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 30,
+              "httpGet": {
+                "path": "/startup",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/models",
+                "name": "churn-volume",
+                "subPath": "models"
+              },
+              {
+                "mountPath": "/app/registry",
+                "name": "churn-volume",
+                "subPath": "registry"
+              },
+              {
+                "mountPath": "/app/logs",
+                "name": "churn-volume",
+                "subPath": "logs"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-qhgft",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "initContainers": [
+          {
+            "args": [
+              "import os; from pathlib import Path; [(Path('/storage', d).mkdir(exist_ok=True), os.chown('/storage/'+d, 10001, 10001)) for d in ('models', 'registry', 'logs')]"
+            ],
+            "command": [
+              "python",
+              "-c"
+            ],
+            "image": "churn-api:v1",
+            "imagePullPolicy": "Never",
+            "name": "prepare-storage",
+            "resources": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "add": [
+                  "CHOWN"
+                ],
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsNonRoot": false,
+              "runAsUser": 0
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/storage",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-qhgft",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "nodeName": "codex-churn-mlops",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 10001,
+          "runAsGroup": 10001,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "churn-volume",
+            "persistentVolumeClaim": {
+              "claimName": "churn-storage"
+            }
+          },
+          {
+            "name": "kube-api-access-qhgft",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "192Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:48:56Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:49:01Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:49:22Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:49:22Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:48:50Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "192Mi"
+            },
+            "containerID": "containerd://733290128bdd11b74fbf31e755f556f0d3f9f2f0d301fc1fc8dea1fe9a8a52bd",
+            "image": "docker.io/library/churn-api:v1",
+            "imageID": "sha256:c23df076363a0e910fbde97642937a930a494193a899afbfc12acab7dedf616a",
+            "lastState": {},
+            "name": "api",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "192Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-19T10:49:03Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/app/models",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/app/registry",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/app/logs",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-qhgft",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "containerID": "containerd://19be00eb51bdbb59782b77c6f5e06acb76c07583b424af69fca57ed8fe1458d2",
+            "image": "docker.io/library/churn-api:v1",
+            "imageID": "sha256:c23df076363a0e910fbde97642937a930a494193a899afbfc12acab7dedf616a",
+            "lastState": {},
+            "name": "prepare-storage",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://19be00eb51bdbb59782b77c6f5e06acb76c07583b424af69fca57ed8fe1458d2",
+                "exitCode": 0,
+                "finishedAt": "2026-12-19T10:49:00Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-19T10:48:58Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/storage",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-qhgft",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.151.135",
+        "podIPs": [
+          {
+            "ip": "10.244.151.135"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "192Mi"
+          }
+        },
+        "startTime": "2026-12-19T10:48:51Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "cni.projectcalico.org/containerID": "bfccd85a4aae8a25b93a67ca9e10b9d8c63014e0b6d2527776347518a09c1441",
+          "cni.projectcalico.org/podIP": "10.244.151.134/32",
+          "cni.projectcalico.org/podIPs": "10.244.151.134/32"
+        },
+        "creationTimestamp": "2026-12-19T10:48:50Z",
+        "generateName": "churn-api-7998cf7df6-",
+        "generation": 1,
+        "labels": {
+          "app": "churn-api",
+          "pod-template-hash": "7998cf7df6"
+        },
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "churn-api-7998cf7df6",
+            "uid": "57873c8e-cca0-4567-bad3-ba4bef59f722"
+          }
+        ],
+        "resourceVersion": "1129",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "MODEL_NAME",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "MODEL_NAME",
+                    "name": "churn-config"
+                  }
+                }
+              },
+              {
+                "name": "LOG_LEVEL",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "LOG_LEVEL",
+                    "name": "churn-config"
+                  }
+                }
+              },
+              {
+                "name": "MONITORING_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "MONITORING_TOKEN",
+                    "name": "churn-secret"
+                  }
+                }
+              }
+            ],
+            "image": "churn-api:v1",
+            "imagePullPolicy": "Never",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 30,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "api",
+            "ports": [
+              {
+                "containerPort": 8000,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/ready",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "192Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 30,
+              "httpGet": {
+                "path": "/startup",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/models",
+                "name": "churn-volume",
+                "subPath": "models"
+              },
+              {
+                "mountPath": "/app/registry",
+                "name": "churn-volume",
+                "subPath": "registry"
+              },
+              {
+                "mountPath": "/app/logs",
+                "name": "churn-volume",
+                "subPath": "logs"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-9xlzz",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "initContainers": [
+          {
+            "args": [
+              "import os; from pathlib import Path; [(Path('/storage', d).mkdir(exist_ok=True), os.chown('/storage/'+d, 10001, 10001)) for d in ('models', 'registry', 'logs')]"
+            ],
+            "command": [
+              "python",
+              "-c"
+            ],
+            "image": "churn-api:v1",
+            "imagePullPolicy": "Never",
+            "name": "prepare-storage",
+            "resources": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "add": [
+                  "CHOWN"
+                ],
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsNonRoot": false,
+              "runAsUser": 0
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/storage",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-9xlzz",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "nodeName": "codex-churn-mlops",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 10001,
+          "runAsGroup": 10001,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "churn-volume",
+            "persistentVolumeClaim": {
+              "claimName": "churn-storage"
+            }
+          },
+          {
+            "name": "kube-api-access-9xlzz",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "192Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:48:56Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:49:01Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:49:22Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:49:22Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:48:50Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "192Mi"
+            },
+            "containerID": "containerd://7245d389f7a1de7c7733650f2f7abe2dd16dacc5abebcb5c7e0841a3ad9d48e2",
+            "image": "docker.io/library/churn-api:v1",
+            "imageID": "sha256:c23df076363a0e910fbde97642937a930a494193a899afbfc12acab7dedf616a",
+            "lastState": {},
+            "name": "api",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "192Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-19T10:49:03Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/app/models",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/app/registry",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/app/logs",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-9xlzz",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "containerID": "containerd://a19fc87e1e2977a2966097d0db583846002b94c456a1acca2c0aa5c69290d837",
+            "image": "docker.io/library/churn-api:v1",
+            "imageID": "sha256:c23df076363a0e910fbde97642937a930a494193a899afbfc12acab7dedf616a",
+            "lastState": {},
+            "name": "prepare-storage",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://a19fc87e1e2977a2966097d0db583846002b94c456a1acca2c0aa5c69290d837",
+                "exitCode": 0,
+                "finishedAt": "2026-12-19T10:49:00Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-19T10:48:58Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/storage",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-9xlzz",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.151.134",
+        "podIPs": [
+          {
+            "ip": "10.244.151.134"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "192Mi"
+          }
+        },
+        "startTime": "2026-12-19T10:48:50Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "cni.projectcalico.org/containerID": "8dffd965d452213951f781c2f92e744011b1b82e9ec0a31807f13165ae6adecd",
+          "cni.projectcalico.org/podIP": "",
+          "cni.projectcalico.org/podIPs": ""
+        },
+        "creationTimestamp": "2026-12-19T10:46:26Z",
+        "generateName": "churn-train-",
+        "generation": 1,
+        "labels": {
+          "app": "churn-train",
+          "batch.kubernetes.io/controller-uid": "f4ef78ab-c441-4f5c-937b-dbae60f81867",
+          "batch.kubernetes.io/job-name": "churn-train",
+          "controller-uid": "f4ef78ab-c441-4f5c-937b-dbae60f81867",
+          "job-name": "churn-train"
+        },
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "churn-train",
+            "uid": "f4ef78ab-c441-4f5c-937b-dbae60f81867"
+          }
+        ],
+        "resourceVersion": "802",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "spec": {
+        "containers": [
+          {
+            "command": [
+              "python",
+              "src/train.py"
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "churn-config"
+                }
+              }
+            ],
+            "image": "churn-api:v1",
+            "imagePullPolicy": "Never",
+            "name": "train",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "768Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/models",
+                "name": "churn-volume",
+                "subPath": "models"
+              },
+              {
+                "mountPath": "/app/registry",
+                "name": "churn-volume",
+                "subPath": "registry"
+              },
+              {
+                "mountPath": "/app/logs",
+                "name": "churn-volume",
+                "subPath": "logs"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2qdrp",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "initContainers": [
+          {
+            "args": [
+              "import os; from pathlib import Path; [(Path('/storage', d).mkdir(exist_ok=True), os.chown('/storage/'+d, 10001, 10001)) for d in ('models', 'registry', 'logs')]"
+            ],
+            "command": [
+              "python",
+              "-c"
+            ],
+            "image": "churn-api:v1",
+            "imagePullPolicy": "Never",
+            "name": "prepare-storage",
+            "resources": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "add": [
+                  "CHOWN"
+                ],
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsNonRoot": false,
+              "runAsUser": 0
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/storage",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2qdrp",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "nodeName": "codex-churn-mlops",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 10001,
+          "runAsGroup": 10001,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "churn-volume",
+            "persistentVolumeClaim": {
+              "claimName": "churn-storage"
+            }
+          },
+          {
+            "name": "kube-api-access-2qdrp",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "256Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:47:07Z",
+            "message": "pod sandbox is not ready",
+            "observedGeneration": 1,
+            "reason": "PodSandboxNotReady",
+            "status": "False",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:46:49Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:47:04Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:47:04Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "False",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-19T10:46:26Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "containerd://8c3627329072e5863c32ea22396930b12709f5d6600a3e636705b7399e94cdca",
+            "image": "docker.io/library/churn-api:v1",
+            "imageID": "sha256:c23df076363a0e910fbde97642937a930a494193a899afbfc12acab7dedf616a",
+            "lastState": {},
+            "name": "train",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "768Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://8c3627329072e5863c32ea22396930b12709f5d6600a3e636705b7399e94cdca",
+                "exitCode": 0,
+                "finishedAt": "2026-12-19T10:47:02Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-19T10:46:49Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/app/models",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/app/registry",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/app/logs",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2qdrp",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "containerID": "containerd://ca6a1f851b0f43665d573c4c3e3850715bc7b47883cdf6ebbf5cd902445749bf",
+            "image": "docker.io/library/churn-api:v1",
+            "imageID": "sha256:c23df076363a0e910fbde97642937a930a494193a899afbfc12acab7dedf616a",
+            "lastState": {},
+            "name": "prepare-storage",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://ca6a1f851b0f43665d573c4c3e3850715bc7b47883cdf6ebbf5cd902445749bf",
+                "exitCode": 0,
+                "finishedAt": "2026-12-19T10:46:48Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-19T10:46:47Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/storage",
+                "name": "churn-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2qdrp",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Succeeded",
+        "podIP": "10.244.151.130",
+        "podIPs": [
+          {
+            "ip": "10.244.151.130"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "requests": {
+            "cpu": "79m",
+            "memory": "256Mi"
+          }
+        },
+        "startTime": "2026-12-19T10:46:26Z"
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

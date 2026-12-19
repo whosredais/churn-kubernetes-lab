@@ -1,0 +1,1989 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1029",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:50Z",
+      "message": "Successfully assigned churn-mlops/churn-api-7998cf7df6-2k4jq to codex-churn-mlops",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:51Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a2020df74dbf",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1035",
+        "uid": "15f26d50-cf83-452d-973c-01a24b808d76"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:56Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:56Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a2033dd95d9f",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1059",
+        "uid": "3e2e4d0d-791b-402d-8856-cae64f4f4514"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:56Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:56Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a2036d6c72ab",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1068",
+        "uid": "251edd70-98af-44e6-894a-d1aa16420d85"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:58Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:58Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:58Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a203c10a917d",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1077",
+        "uid": "7b5a8621-4e3b-4ad7-b47f-ccb28995c6c3"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:01Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:01Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:01Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a2049e1ee764",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1092",
+        "uid": "926feb33-dd48-4817-9bf6-6881bb6b247c"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:03Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:03Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:03Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a204ddd27635",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1097",
+        "uid": "cf665721-f8d5-4f7a-b799-f3743f9a4155"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:03Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:03Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:03Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a205101b7580",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1100",
+        "uid": "b5ce3d47-cd8e-4fb7-a790-be45f979ac15"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:06Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-2k4jq",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1033",
+        "uid": "b5aa099e-bca4-428f-aa04-7a60be348e5e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:16Z",
+      "message": "Startup probe failed: Get \"http://10.244.151.135:8000/startup\": dial tcp 10.244.151.135:8000: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:06Z",
+        "name": "churn-api-7998cf7df6-2k4jq.18f2a205ba576874",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1122",
+        "uid": "2afc5b02-ddaf-4e2f-ad46-5fea9264e195"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:09Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "815",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:09Z",
+      "message": "Successfully assigned churn-mlops/churn-api-7998cf7df6-8xzvs to codex-churn-mlops",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:09Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ea84a015f4",
+        "namespace": "churn-mlops",
+        "resourceVersion": "820",
+        "uid": "739e6d24-8705-442a-8b1f-06f184f6fa9a"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:15Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:15Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:15Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ebc0905b11",
+        "namespace": "churn-mlops",
+        "resourceVersion": "845",
+        "uid": "76a45bd5-4008-471e-9d34-1d951cbdfe91"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:15Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:15Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:15Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ebd174c407",
+        "namespace": "churn-mlops",
+        "resourceVersion": "847",
+        "uid": "b4b71348-bf08-4e93-9cff-1b8712a6f4ff"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:16Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:16Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:16Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ec1e8af732",
+        "namespace": "churn-mlops",
+        "resourceVersion": "853",
+        "uid": "c09a24f0-a8eb-40f2-8203-ae4b7840c919"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:23Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:23Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:23Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1edc5a79c94",
+        "namespace": "churn-mlops",
+        "resourceVersion": "861",
+        "uid": "f980d2d0-4afb-4e1d-b57b-06640b0a09fb"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:24Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:24Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:24Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ee01a6a0c9",
+        "namespace": "churn-mlops",
+        "resourceVersion": "866",
+        "uid": "2e61d740-b90a-4c07-a99c-1a8d73cec1b7"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:25Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:25Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:25Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ee2c642ced",
+        "namespace": "churn-mlops",
+        "resourceVersion": "872",
+        "uid": "bc81b392-a0be-428f-8d3d-82a61627f3c1"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:41Z",
+      "message": "Startup probe failed: Get \"http://10.244.151.133:8000/startup\": dial tcp 10.244.151.133:8000: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:26Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1ee5ab5b565",
+        "namespace": "churn-mlops",
+        "resourceVersion": "909",
+        "uid": "d8b05e49-c79e-4d50-8eb0-78af22736858"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:16Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:36Z",
+      "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:16Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a1fa1dca885e",
+        "namespace": "churn-mlops",
+        "resourceVersion": "986",
+        "uid": "795f7a4d-3db8-4b4c-a2ee-ac134f9eed7d"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:49Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-8xzvs",
+        "namespace": "churn-mlops",
+        "resourceVersion": "818",
+        "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:49Z",
+      "message": "Stopping container api",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:49Z",
+        "name": "churn-api-7998cf7df6-8xzvs.18f2a201d10f0546",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1018",
+        "uid": "a995235f-194b-4778-9a1e-47b82451aba2"
+      },
+      "reason": "Killing",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:09Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "810",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:09Z",
+      "message": "Successfully assigned churn-mlops/churn-api-7998cf7df6-tq6km to codex-churn-mlops",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:09Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1ea78ff7257",
+        "namespace": "churn-mlops",
+        "resourceVersion": "816",
+        "uid": "6aa3de7e-710d-4336-82ba-5b6b77009cc3"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:14Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:14Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:14Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1eba7b9f3d2",
+        "namespace": "churn-mlops",
+        "resourceVersion": "839",
+        "uid": "bd46ee92-2055-47a7-8698-ccfed2aecb86"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:15Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:15Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:15Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1ebbf608896",
+        "namespace": "churn-mlops",
+        "resourceVersion": "844",
+        "uid": "3379071c-3166-4ed1-98e7-eede846a9f60"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:15Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:15Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:15Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1ebe9a9a3bb",
+        "namespace": "churn-mlops",
+        "resourceVersion": "849",
+        "uid": "a19a6828-d7de-4235-85b2-18316b1ac832"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:23Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:23Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:23Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1edc6680422",
+        "namespace": "churn-mlops",
+        "resourceVersion": "863",
+        "uid": "87a70978-464a-4822-8745-5daf6e2a5101"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:25Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:25Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:25Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1ee0989c408",
+        "namespace": "churn-mlops",
+        "resourceVersion": "868",
+        "uid": "2dd88763-9e77-4210-8bf8-b393589b8bf9"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:25Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:25Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:25Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1ee3dbbfe37",
+        "namespace": "churn-mlops",
+        "resourceVersion": "874",
+        "uid": "48537a59-5abb-4078-8ca8-7272c457fa37"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:41Z",
+      "message": "Startup probe failed: Get \"http://10.244.151.132:8000/startup\": dial tcp 10.244.151.132:8000: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:26Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1ee4ee1f262",
+        "namespace": "churn-mlops",
+        "resourceVersion": "908",
+        "uid": "a6404fef-a082-409a-846d-306ba01ee67c"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:47Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:47Z",
+      "message": "Readiness probe failed: Get \"http://10.244.151.132:8000/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:47Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1f33279c97b",
+        "namespace": "churn-mlops",
+        "resourceVersion": "918",
+        "uid": "5172a93c-cd52-4ad0-afd8-68bcf0ce6b1a"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:16Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:36Z",
+      "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:16Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a1f9f3628d5a",
+        "namespace": "churn-mlops",
+        "resourceVersion": "979",
+        "uid": "783f67ee-4d7d-49bb-bd27-de710fa8a637"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:50Z",
+      "message": "Stopping container api",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:50Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a201e406e83c",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1023",
+        "uid": "d08b3a57-5db1-45d1-9f91-8374c80320db"
+      },
+      "reason": "Killing",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-tq6km",
+        "namespace": "churn-mlops",
+        "resourceVersion": "811",
+        "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:56Z",
+      "message": "Readiness probe failed: Get \"http://10.244.151.132:8000/ready\": dial tcp 10.244.151.132:8000: connect: invalid argument",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:56Z",
+        "name": "churn-api-7998cf7df6-tq6km.18f2a203433379ff",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1063",
+        "uid": "0f3b982e-870d-4820-a499-d30e5607dd90"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1017",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:50Z",
+      "message": "Successfully assigned churn-mlops/churn-api-7998cf7df6-vlbvv to codex-churn-mlops",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:50Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a201f0341b7f",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1027",
+        "uid": "e4e9c42b-cb51-4a39-b498-4268e37d4088"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:56Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:56Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a2033cfb8ad9",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1058",
+        "uid": "1063bcf9-38d5-4d71-b751-ac863f81d283"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:57Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:57Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:57Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a2037e66699a",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1072",
+        "uid": "62fe6c62-c9f3-426c-9d75-bad0da80fce6"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:58Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:58Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:58Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a203e3df1751",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1079",
+        "uid": "059413bc-9e4d-492d-9524-f46f915beb84"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:01Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:01Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:02Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a2049e46cc73",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1094",
+        "uid": "1ecb7262-09ef-461d-a2a0-8e122f6ca728"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:03Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:03Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:03Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a204da884295",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1096",
+        "uid": "9713d519-e0e8-407a-966b-164b49943f5c"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:03Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:03Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:03Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a20509d27bf7",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1098",
+        "uid": "fb958c52-ab61-4fff-9d28-53416f9dad28"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:06Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{api}",
+        "kind": "Pod",
+        "name": "churn-api-7998cf7df6-vlbvv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1025",
+        "uid": "830fa11b-350c-4e92-b1a2-7de622e53feb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:16Z",
+      "message": "Startup probe failed: Get \"http://10.244.151.134:8000/startup\": dial tcp 10.244.151.134:8000: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:06Z",
+        "name": "churn-api-7998cf7df6-vlbvv.18f2a205ae5f67a6",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1121",
+        "uid": "b56c3aed-70f6-41e2-84d6-1a4856ed5446"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:09Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "churn-api-7998cf7df6",
+        "namespace": "churn-mlops",
+        "resourceVersion": "807",
+        "uid": "57873c8e-cca0-4567-bad3-ba4bef59f722"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:09Z",
+      "message": "Created pod: churn-api-7998cf7df6-tq6km",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:09Z",
+        "name": "churn-api-7998cf7df6.18f2a1ea732d7d00",
+        "namespace": "churn-mlops",
+        "resourceVersion": "813",
+        "uid": "9408de2e-43dc-4218-a141-7157c61102d2"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:09Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "churn-api-7998cf7df6",
+        "namespace": "churn-mlops",
+        "resourceVersion": "807",
+        "uid": "57873c8e-cca0-4567-bad3-ba4bef59f722"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:09Z",
+      "message": "Created pod: churn-api-7998cf7df6-8xzvs",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:09Z",
+        "name": "churn-api-7998cf7df6.18f2a1ea7db17f2c",
+        "namespace": "churn-mlops",
+        "resourceVersion": "817",
+        "uid": "17baf189-255b-4a57-aee6-caafcd797dcc"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:50Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "churn-api-7998cf7df6",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1008",
+        "uid": "57873c8e-cca0-4567-bad3-ba4bef59f722"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:50Z",
+      "message": "Created pod: churn-api-7998cf7df6-vlbvv",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:50Z",
+        "name": "churn-api-7998cf7df6.18f2a201e3f8f8cc",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1024",
+        "uid": "152a4bfd-7070-4eaa-ba59-8b72ea908ad1"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:48:50Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "churn-api-7998cf7df6",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1026",
+        "uid": "57873c8e-cca0-4567-bad3-ba4bef59f722"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:48:50Z",
+      "message": "Created pod: churn-api-7998cf7df6-2k4jq",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:48:50Z",
+        "name": "churn-api-7998cf7df6.18f2a201fb10c5af",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1031",
+        "uid": "992c08d2-9d37-4d44-9317-5d78c86eeb52"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:09Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "churn-api",
+        "namespace": "churn-mlops",
+        "resourceVersion": "806",
+        "uid": "62f48e3d-29a5-4797-965e-f3e3bbde96b7"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:09Z",
+      "message": "Scaled up replica set churn-api-7998cf7df6 from 0 to 2",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:09Z",
+        "name": "churn-api.18f2a1ea6cc2f170",
+        "namespace": "churn-mlops",
+        "resourceVersion": "808",
+        "uid": "c287d195-fada-4c1a-991a-ebd5d31713a7"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:25Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "churn-storage",
+        "namespace": "churn-mlops",
+        "resourceVersion": "676",
+        "uid": "b6706c13-9dd0-4003-abdb-acebc0348997"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:25Z",
+      "message": "Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:25Z",
+        "name": "churn-storage.18f2a1e041998791",
+        "namespace": "churn-mlops",
+        "resourceVersion": "679",
+        "uid": "d85ac7bf-96ab-43bf-b85e-b456c98f9cec"
+      },
+      "reason": "ExternalProvisioning",
+      "reportingComponent": "persistentvolume-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "persistentvolume-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:25Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "churn-storage",
+        "namespace": "churn-mlops",
+        "resourceVersion": "676",
+        "uid": "b6706c13-9dd0-4003-abdb-acebc0348997"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:25Z",
+      "message": "External provisioner is provisioning volume for claim \"churn-mlops/churn-storage\"",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:25Z",
+        "name": "churn-storage.18f2a1e0419b55b4",
+        "namespace": "churn-mlops",
+        "resourceVersion": "678",
+        "uid": "5eeb9227-4c32-4328-91a0-b5e921fff36e"
+      },
+      "reason": "Provisioning",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "k8s.io/minikube-hostpath_codex-churn-mlops_23323ef4-ff9f-4847-9342-7ce73e2e91b3"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "churn-storage",
+        "namespace": "churn-mlops",
+        "resourceVersion": "676",
+        "uid": "b6706c13-9dd0-4003-abdb-acebc0348997"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:26Z",
+      "message": "Successfully provisioned volume pvc-b6706c13-9dd0-4003-abdb-acebc0348997",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:26Z",
+        "name": "churn-storage.18f2a1e04d9f0912",
+        "namespace": "churn-mlops",
+        "resourceVersion": "681",
+        "uid": "a598e202-f42a-401b-8917-6b1eadc3fbf5"
+      },
+      "reason": "ProvisioningSucceeded",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "k8s.io/minikube-hostpath_codex-churn-mlops_23323ef4-ff9f-4847-9342-7ce73e2e91b3"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "688",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:26Z",
+      "message": "Successfully assigned churn-mlops/churn-train-p89cv to codex-churn-mlops",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:26Z",
+        "name": "churn-train-p89cv.18f2a1e084c87284",
+        "namespace": "churn-mlops",
+        "resourceVersion": "693",
+        "uid": "46446723-928f-49fa-af67-8b414bac0e52"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:28Z",
+      "message": "Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox \"1f877a757e93fd45aba6e5f919107b5b9a85b053ea8251476e5ddfbdb2372201\": plugin type=\"calico\" failed (add): stat /var/lib/calico/nodename: no such file or directory: check that the calico/node container is running and has mounted /var/lib/calico/",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:28Z",
+        "name": "churn-train-p89cv.18f2a1e0c82537bc",
+        "namespace": "churn-mlops",
+        "resourceVersion": "698",
+        "uid": "199049f8-b48e-4b66-8c26-58fa15cba322"
+      },
+      "reason": "FailedCreatePodSandBox",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:46Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:46Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:46Z",
+        "name": "churn-train-p89cv.18f2a1e52a5df2a5",
+        "namespace": "churn-mlops",
+        "resourceVersion": "760",
+        "uid": "480453b2-2aab-4c6d-a346-2f7bfaa43af4"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:47Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:47Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:47Z",
+        "name": "churn-train-p89cv.18f2a1e53ce5d489",
+        "namespace": "churn-mlops",
+        "resourceVersion": "765",
+        "uid": "f7246836-97f0-4fd0-b83d-7d000333246c"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:47Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.initContainers{prepare-storage}",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:47Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:47Z",
+        "name": "churn-train-p89cv.18f2a1e553f2a115",
+        "namespace": "churn-mlops",
+        "resourceVersion": "766",
+        "uid": "156a286e-2967-4307-b914-d5283c694ae2"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:49Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{train}",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:49Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:49Z",
+        "name": "churn-train-p89cv.18f2a1e5a8b2a6c2",
+        "namespace": "churn-mlops",
+        "resourceVersion": "769",
+        "uid": "a903d7c6-06b9-4eba-bd69-7d83b1e26599"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:49Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{train}",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:49Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:49Z",
+        "name": "churn-train-p89cv.18f2a1e5bd25d955",
+        "namespace": "churn-mlops",
+        "resourceVersion": "771",
+        "uid": "f9fd8370-4c5f-429f-95f2-5e594989070b"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:49Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{train}",
+        "kind": "Pod",
+        "name": "churn-train-p89cv",
+        "namespace": "churn-mlops",
+        "resourceVersion": "690",
+        "uid": "9c48cdc3-e2a5-45ec-a015-ba4b1cb983f3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:49Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:49Z",
+        "name": "churn-train-p89cv.18f2a1e5db52a620",
+        "namespace": "churn-mlops",
+        "resourceVersion": "772",
+        "uid": "e32942ff-a3e3-4674-b4ef-02a233666026"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:46:26Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "churn-train",
+        "namespace": "churn-mlops",
+        "resourceVersion": "687",
+        "uid": "f4ef78ab-c441-4f5c-937b-dbae60f81867"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:46:26Z",
+      "message": "Created pod: churn-train-p89cv",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:46:26Z",
+        "name": "churn-train.18f2a1e082804dbf",
+        "namespace": "churn-mlops",
+        "resourceVersion": "689",
+        "uid": "9d5b077e-fa69-4383-a9b4-2e43d9fbbaa4"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:47:08Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "churn-train",
+        "namespace": "churn-mlops",
+        "resourceVersion": "801",
+        "uid": "f4ef78ab-c441-4f5c-937b-dbae60f81867"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:47:08Z",
+      "message": "Job completed",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:47:08Z",
+        "name": "churn-train.18f2a1ea29d52e31",
+        "namespace": "churn-mlops",
+        "resourceVersion": "804",
+        "uid": "1381aec9-0c9f-4aa7-9c05-1b703295459a"
+      },
+      "reason": "Completed",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "network-client",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1143",
+        "uid": "63dae416-bc27-4b69-9fb2-f04d6fabeeaa"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:26Z",
+      "message": "Successfully assigned churn-mlops/network-client to codex-churn-mlops",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:26Z",
+        "name": "network-client.18f2a20a5e5c1ec2",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1145",
+        "uid": "b2f45c5e-b034-42dc-bd43-4fdfe187e351"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{network-client}",
+        "kind": "Pod",
+        "name": "network-client",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1144",
+        "uid": "63dae416-bc27-4b69-9fb2-f04d6fabeeaa"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:28Z",
+      "message": "Container image \"churn-api:v1\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:28Z",
+        "name": "network-client.18f2a20ae03fcf80",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1151",
+        "uid": "e75c58cd-bf95-48be-b104-b65693c4aae4"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{network-client}",
+        "kind": "Pod",
+        "name": "network-client",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1144",
+        "uid": "63dae416-bc27-4b69-9fb2-f04d6fabeeaa"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:29Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:29Z",
+        "name": "network-client.18f2a20ae874c3a5",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1153",
+        "uid": "b7f9af9c-d082-43c7-9040-4de94096be0e"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{network-client}",
+        "kind": "Pod",
+        "name": "network-client",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1144",
+        "uid": "63dae416-bc27-4b69-9fb2-f04d6fabeeaa"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:29Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:29Z",
+        "name": "network-client.18f2a20af7d00793",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1155",
+        "uid": "3bf66ea5-b2bf-4d94-a1c7-f627eb13f9b2"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-19T10:49:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{network-client}",
+        "kind": "Pod",
+        "name": "network-client",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1144",
+        "uid": "63dae416-bc27-4b69-9fb2-f04d6fabeeaa"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-19T10:49:41Z",
+      "message": "Stopping container network-client",
+      "metadata": {
+        "creationTimestamp": "2026-12-19T10:49:41Z",
+        "name": "network-client.18f2a20ddecaa22a",
+        "namespace": "churn-mlops",
+        "resourceVersion": "1186",
+        "uid": "398a9c13-2799-41a8-924f-a7be18340005"
+      },
+      "reason": "Killing",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "codex-churn-mlops",
+      "source": {
+        "component": "kubelet",
+        "host": "codex-churn-mlops"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

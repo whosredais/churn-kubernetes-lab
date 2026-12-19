@@ -1,0 +1,24 @@
+{
+  "/health": [
+    200,
+    {
+      "status": "ok",
+      "current_model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib",
+      "model_name": "churn_model_v1"
+    }
+  ],
+  "/startup": [
+    200,
+    {
+      "status": "ok",
+      "current_model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib"
+    }
+  ],
+  "/ready": [
+    200,
+    {
+      "status": "ready",
+      "current_model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib"
+    }
+  ]
+}

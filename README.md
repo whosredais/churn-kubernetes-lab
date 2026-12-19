@@ -2,6 +2,17 @@
 
 Suite du projet `mlops-lab-01` : Python 3.12, FastAPI, modèle scikit-learn, deux réplicas Kubernetes, configuration et secret, probes, PVC, entraînement et monitoring du drift.
 
+```mermaid
+flowchart LR
+    Client[Postman ou Swagger] --> Port[Port-forward 30080]
+    Port --> Service[Service churn-api-service]
+    Service --> API[Deployment churn-api : 2 Pods]
+    Config[ConfigMap et Secret] --> API
+    Job[Job churn-train et gate F1] --> PVC[PVC : modèles, registry et logs]
+    API <--> PVC
+    PVC --> Drift[monitor_drift.py]
+```
+
 Les données `data/raw.csv` sont les données **synthétiques** du premier lab. Aucun modèle sérialisé ancien n'est réutilisé : l'entraînement et l'inférence emploient les mêmes dépendances imposées.
 
 ## Démarrage rapide sous PowerShell
@@ -31,6 +42,8 @@ Invoke-RestMethod -Method Post http://127.0.0.1:30080/predict -ContentType appli
 
 Les options `-MinikubePath`, `-KubectlPath` et `-StateDir` permettent d'utiliser d'autres emplacements. Le lanceur local livré avec le ZIP fournit ces chemins pour cette machine.
 
+Sur cette machine, double-cliquer `Ouvrir-lab.cmd` reprend le cluster déjà préparé et ouvre le transfert de port. `Arreter-lab.cmd` arrête ce profil en conservant le PVC. Sur un autre PC, les lanceurs utilisent les outils du PATH ; il faut d'abord exécuter `Prepare` et `Deploy`.
+
 ## Étapes du lab
 
 ### 1–2. Environnement Python et Kubernetes
@@ -52,7 +65,7 @@ Pour les commandes manuelles suivantes, configurer le kubeconfig dédié dans **
 ```powershell
 $env:MINIKUBE_HOME = Join-Path $PWD '.local/minikube-home'
 $env:KUBECONFIG = Join-Path $PWD '.local/kubeconfig'
-minikube start -p codex-churn-mlops --driver=docker --cpus=2 --memory=4096 --cni=calico --keep-context --embed-certs --kubernetes-version=v1.37.0
+minikube start -p codex-churn-mlops --driver=docker --cpus=2 --memory=4096 --cni=calico --keep-context --embed-certs --kubernetes-version=v1.37.0 --base-image=docker.io/kicbase/stable:v0.0.51
 kubectl config use-context codex-churn-mlops
 kubectl apply -f k8s/namespace.yaml
 kubectl config set-context --current --namespace=churn-mlops
@@ -139,6 +152,8 @@ Pour observer une alerte, envoyer plusieurs requêtes avec `num_complaints=40` p
 ## Rejouer les vérifications
 
 `scripts/verify_cluster.py` déploie et vérifie le lab, les probes, le service, les variables, les prédictions, la persistance après recréation des Pods et le filtrage réseau. Il ne touche qu'aux namespaces dédiés portant le nom du lab. La commande et les résultats du dernier essai sont dans `proofs/`.
+
+Le workflow GitHub Actions `Churn API checks` vérifie aussi l'entraînement, les endpoints et le refus de promotion d'un candidat sous le gate, sur chaque push et pull request vers `main`. Les rapports de tests et métriques sont disponibles comme artefact `churn-checks`.
 
 ```powershell
 python scripts/verify_cluster.py --kubeconfig .local/kubeconfig --kubectl kubectl --proofs proofs-rejeu

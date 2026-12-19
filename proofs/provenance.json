@@ -1,0 +1,7 @@
+{
+  "originalProjectModified": false,
+  "rawDataSha256": "39643E353182E0002BDD72F17B1637BADD58FBDEAD8062A766D1BAADA2CEBE5D",
+  "originProject": "mlops-lab-01",
+  "adaptation": "Copie dédiée avec réentraînement Python 3.12 et déploiement Kubernetes",
+  "dataIdenticalToOriginal": true
+}

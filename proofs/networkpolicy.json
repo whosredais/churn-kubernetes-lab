@@ -1,0 +1,5 @@
+{
+  "sameNamespaceHttp": 200,
+  "otherNamespaceBlocked": true,
+  "blockedError": "timeout"
+}

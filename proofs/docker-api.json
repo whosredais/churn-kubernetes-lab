@@ -1,0 +1,39 @@
+{
+  "imageId": "sha256:dfe986341184a058f5c92d2a980aa04b8c06fa99f049cb93a3ef0af654730e73",
+  "nonRootUser": "10001:10001",
+  "health": {
+    "statusCode": 200,
+    "body": {
+      "status": "ok",
+      "current_model": "churn_model_abf7e12a53c84b72bdeae88fcdd8eddd.joblib",
+      "model_name": "churn_model_v1"
+    }
+  },
+  "ready": {
+    "statusCode": 200,
+    "body": {
+      "status": "ready",
+      "current_model": "churn_model_abf7e12a53c84b72bdeae88fcdd8eddd.joblib"
+    }
+  },
+  "prediction": {
+    "statusCode": 200,
+    "body": {
+      "request_id": "req-safe",
+      "model_version": "churn_model_abf7e12a53c84b72bdeae88fcdd8eddd.joblib",
+      "prediction": 0,
+      "probability": 0.158025,
+      "threshold": 0.31,
+      "latency_ms": 14.259,
+      "features": {
+        "tenure_months": 48,
+        "num_complaints": 0,
+        "avg_session_minutes": 60.0,
+        "plan_type": "premium",
+        "region": "EU"
+      },
+      "ts": 1797676412,
+      "pod": "a695ddd3a704"
+    }
+  }
+}

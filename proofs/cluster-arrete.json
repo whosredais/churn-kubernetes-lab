@@ -1,0 +1,8 @@
+{
+  "Name": "codex-churn-mlops",
+  "Host": "Stopped",
+  "Kubelet": "Stopped",
+  "APIServer": "Stopped",
+  "Kubeconfig": "Stopped",
+  "Worker": false
+}

@@ -1,0 +1,7 @@
+[OK] Fichier prétraité généré : /app/data/processed.csv
+[OK] Candidat entraîné : /app/models/candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[OK] Paramètres du scaler : /app/registry/train_stats.json
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : /app/reports/metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_8360928fdf494b99a463250582b56d2a.joblib

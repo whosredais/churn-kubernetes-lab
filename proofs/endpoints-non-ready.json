@@ -1,0 +1,83 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.151.132"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "nodeName": "codex-churn-mlops",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "churn-api-7998cf7df6-tq6km",
+            "namespace": "churn-mlops",
+            "uid": "f61c3f56-af33-4c56-abe7-e85f5e7f10e8"
+          }
+        },
+        {
+          "addresses": [
+            "10.244.151.133"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "nodeName": "codex-churn-mlops",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "churn-api-7998cf7df6-8xzvs",
+            "namespace": "churn-mlops",
+            "uid": "fb231b57-a732-4071-b7c4-d39c23611949"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-19T10:48:36Z"
+        },
+        "creationTimestamp": "2026-12-19T10:47:10Z",
+        "generateName": "churn-api-service-",
+        "generation": 7,
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "churn-api-service"
+        },
+        "name": "churn-api-service-9jrgg",
+        "namespace": "churn-mlops",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "churn-api-service",
+            "uid": "cb160c6a-9ab9-4785-8c0b-9ab812861130"
+          }
+        ],
+        "resourceVersion": "988",
+        "uid": "5c7965c4-69e8-4d73-aa6a-12e894b7b94a"
+      },
+      "ports": [
+        {
+          "name": "http",
+          "port": 8000,
+          "protocol": "TCP"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

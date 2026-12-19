@@ -1,0 +1,9 @@
+{
+  "healthStatus": 200,
+  "docsStatus": 200,
+  "health": {
+    "status": "ok",
+    "current_model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib",
+    "model_name": "churn_model_v1"
+  }
+}

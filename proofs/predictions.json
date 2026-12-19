@@ -1,0 +1,36 @@
+[
+  {
+    "request_id": "req-safe",
+    "model_version": "churn_model_8360928fdf494b99a463250582b56d2a.joblib",
+    "prediction": 0,
+    "probability": 0.158025,
+    "threshold": 0.31,
+    "latency_ms": 29.728,
+    "features": {
+      "tenure_months": 48,
+      "num_complaints": 0,
+      "avg_session_minutes": 60.0,
+      "plan_type": "premium",
+      "region": "EU"
+    },
+    "ts": 1797677292,
+    "pod": "churn-api-7998cf7df6-8xzvs"
+  },
+  {
+    "request_id": "req-risk",
+    "model_version": "churn_model_8360928fdf494b99a463250582b56d2a.joblib",
+    "prediction": 1,
+    "probability": 0.994065,
+    "threshold": 0.31,
+    "latency_ms": 12.326,
+    "features": {
+      "tenure_months": 2,
+      "num_complaints": 9,
+      "avg_session_minutes": 5.0,
+      "plan_type": "basic",
+      "region": "AF"
+    },
+    "ts": 1797677292,
+    "pod": "churn-api-7998cf7df6-8xzvs"
+  }
+]

@@ -1,0 +1,283 @@
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\namespace.yaml
+namespace/churn-mlops created
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\configmap.yaml
+configmap/churn-config created
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\secret.example.yaml
+secret/churn-secret created
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\pvc.yaml
+persistentvolumeclaim/churn-storage created
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\job-train.yaml
+job.batch/churn-train created
+
+$ kubectl -n churn-mlops wait --for=condition=complete job/churn-train --timeout=600s
+job.batch/churn-train condition met
+
+$ kubectl -n churn-mlops logs job/churn-train -c train
+[OK] Fichier prétraité généré : /app/data/processed.csv
+[OK] Candidat entraîné : /app/models/candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[OK] Paramètres du scaler : /app/registry/train_stats.json
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : /app/reports/metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_8360928fdf494b99a463250582b56d2a.joblib
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\deployment.yaml
+deployment.apps/churn-api created
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\service.yaml
+service/churn-api-service created
+
+$ kubectl -n churn-mlops apply -f C:\Users\REDA\Documents\Codex\2026-11-26\voici\outputs\churn-kubernetes-lab\k8s\networkpolicy.yaml
+networkpolicy.networking.k8s.io/allow-internal-services created
+
+$ kubectl -n churn-mlops rollout status deployment/churn-api --timeout=360s
+Waiting for deployment "churn-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "churn-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "churn-api" successfully rolled out
+
+$ kubectl -n churn-mlops wait --for=condition=Ready pods -l app=churn-api --timeout=240s
+pod/churn-api-7998cf7df6-8xzvs condition met
+pod/churn-api-7998cf7df6-tq6km condition met
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c import os; print(os.environ['MODEL_NAME'])
+churn_model_v1
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c import os; print(os.environ['LOG_LEVEL'])
+info
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c import os; print(bool(os.environ.get('MONITORING_TOKEN')))
+True
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c import sys,json,sklearn,pandas,numpy,joblib; print(json.dumps({'python':sys.version.split()[0],'scikit-learn':sklearn.__version__,'pandas':pandas.__version__,'numpy':numpy.__version__,'joblib':joblib.__version__}))
+{"python": "3.12.16", "scikit-learn": "1.7.2", "pandas": "2.2.3", "numpy": "2.1.3", "joblib": "1.4.2"}
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c from pathlib import Path; p=Path('/app/registry/current_model.txt'); p.rename(p.with_suffix('.probe-backup'))
+
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c from pathlib import Path; p=Path('/app/registry/current_model.probe-backup'); p.rename(p.with_suffix('.txt'))
+
+
+$ kubectl -n churn-mlops rollout status deployment/churn-api --timeout=360s
+Waiting for deployment "churn-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "churn-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "churn-api" successfully rolled out
+
+$ kubectl -n churn-mlops wait --for=condition=Ready pods -l app=churn-api --timeout=240s
+pod/churn-api-7998cf7df6-8xzvs condition met
+pod/churn-api-7998cf7df6-tq6km condition met
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c import json,hashlib; from pathlib import Path
+r=Path('/app/registry'); name=(r/'current_model.txt').read_text().strip()
+print(json.dumps({'model':name,'sha256':hashlib.sha256(Path('/app/models',name).read_bytes()).hexdigest(),'logs':len(Path('/app/logs/predictions.log').read_text().splitlines())}))
+{"model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib", "sha256": "c06db55bee9d07b663c7068c407311b0fb7c5ed141878f740f0e2b1c81f58b55", "logs": 2}
+
+$ kubectl -n churn-mlops delete pods -l app=churn-api --wait=true
+pod "churn-api-7998cf7df6-8xzvs" deleted from churn-mlops namespace
+pod "churn-api-7998cf7df6-tq6km" deleted from churn-mlops namespace
+
+$ kubectl -n churn-mlops rollout status deployment/churn-api --timeout=360s
+Waiting for deployment "churn-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "churn-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "churn-api" successfully rolled out
+
+$ kubectl -n churn-mlops wait --for=condition=Ready pods -l app=churn-api --timeout=240s
+pod/churn-api-7998cf7df6-2k4jq condition met
+pod/churn-api-7998cf7df6-vlbvv condition met
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python -c import json,hashlib; from pathlib import Path
+r=Path('/app/registry'); name=(r/'current_model.txt').read_text().strip()
+print(json.dumps({'model':name,'sha256':hashlib.sha256(Path('/app/models',name).read_bytes()).hexdigest(),'logs':len(Path('/app/logs/predictions.log').read_text().splitlines())}))
+{"model": "churn_model_8360928fdf494b99a463250582b56d2a.joblib", "sha256": "c06db55bee9d07b663c7068c407311b0fb7c5ed141878f740f0e2b1c81f58b55", "logs": 2}
+
+$ kubectl -n churn-mlops delete pod network-client --ignore-not-found --wait=true
+
+
+$ kubectl -n churn-mlops run network-client --image=churn-api:v1 --image-pull-policy=Never --restart=Never --command -- python -c import time; time.sleep(3600)
+pod/network-client created
+
+$ kubectl -n churn-mlops wait --for=condition=Ready pod/network-client --timeout=120s
+pod/network-client condition met
+
+$ kubectl -n churn-mlops create namespace churn-mlops-denied
+namespace/churn-mlops-denied created
+
+$ kubectl -n churn-mlops label namespace churn-mlops-denied app.kubernetes.io/part-of=churn-kubernetes-lab --overwrite
+namespace/churn-mlops-denied labeled
+
+$ kubectl -n churn-mlops-denied delete pod network-client --ignore-not-found --wait=true
+
+
+$ kubectl -n churn-mlops-denied run network-client --image=churn-api:v1 --image-pull-policy=Never --restart=Never --command -- python -c import time; time.sleep(3600)
+pod/network-client created
+
+$ kubectl -n churn-mlops-denied wait --for=condition=Ready pod/network-client --timeout=120s
+pod/network-client condition met
+
+$ kubectl -n churn-mlops exec network-client -- python -c import urllib.request; print(urllib.request.urlopen('http://churn-api-service.churn-mlops.svc.cluster.local/health',timeout=5).status)
+200
+
+$ kubectl -n churn-mlops-denied exec network-client -- python -c import urllib.request; print(urllib.request.urlopen('http://churn-api-service.churn-mlops.svc.cluster.local/health',timeout=5).status)
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/local/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/usr/local/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/usr/local/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1386, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+command terminated with exit code 1
+$ kubectl -n churn-mlops delete pod network-client --ignore-not-found --wait=true
+pod "network-client" deleted from churn-mlops namespace
+
+$ kubectl -n churn-mlops delete namespace churn-mlops-denied --wait=true
+namespace "churn-mlops-denied" deleted
+Warning: deleting cluster-scoped resources, not scoped to the provided namespace
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python src/monitor_drift.py --last-n 20
+{
+  "requests": 20,
+  "z_threshold": 2.5,
+  "features": {
+    "tenure_months": {
+      "mean_observed": 30.0,
+      "mean_train": 30.29861111111111,
+      "z": 0.017698600582821838,
+      "drift": false
+    },
+    "num_complaints": {
+      "mean_observed": 1.0,
+      "mean_train": 1.1388888888888888,
+      "z": 0.12394324104251465,
+      "drift": false
+    },
+    "avg_session_minutes": {
+      "mean_observed": 34.31562499999999,
+      "mean_train": 34.315625,
+      "z": 5.90287824970035e-16,
+      "drift": false
+    }
+  },
+  "monitoring_token_configured": true,
+  "drift_detected": false
+}
+
+$ kubectl -n churn-mlops exec deployment/churn-api -c api -- python src/monitor_drift.py --last-n 20
+{
+  "requests": 20,
+  "z_threshold": 2.5,
+  "features": {
+    "tenure_months": {
+      "mean_observed": 30.0,
+      "mean_train": 30.29861111111111,
+      "z": 0.017698600582821838,
+      "drift": false
+    },
+    "num_complaints": {
+      "mean_observed": 40.0,
+      "mean_train": 1.1388888888888888,
+      "z": 34.67931884369562,
+      "drift": true
+    },
+    "avg_session_minutes": {
+      "mean_observed": 34.31562499999999,
+      "mean_train": 34.315625,
+      "z": 5.90287824970035e-16,
+      "drift": false
+    }
+  },
+  "monitoring_token_configured": true,
+  "drift_detected": true
+}
+[INFO] Alerte locale disponible ; aucun envoi vers un service externe configuré.
+
+$ kubectl -n churn-mlops get deployments,pods,services,pvc,networkpolicy -o wide
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES         SELECTOR
+deployment.apps/churn-api   2/2     2            2           4m4s   api          churn-api:v1   app=churn-api
+
+NAME                             READY   STATUS      RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+pod/churn-api-7998cf7df6-2k4jq   1/1     Running     0          2m23s   10.244.151.135   codex-churn-mlops   <none>           <none>
+pod/churn-api-7998cf7df6-vlbvv   1/1     Running     0          2m23s   10.244.151.134   codex-churn-mlops   <none>           <none>
+pod/churn-train-p89cv            0/1     Completed   0          4m47s   10.244.151.130   codex-churn-mlops   <none>           <none>
+
+NAME                        TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE    SELECTOR
+service/churn-api-service   NodePort   10.107.152.189   <none>        80:30080/TCP   4m3s   app=churn-api
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/churn-storage   Bound    pvc-b6706c13-9dd0-4003-abdb-acebc0348997   5Gi        RWO            standard       <unset>                 4m48s   Filesystem
+
+NAME                                                      POD-SELECTOR    AGE
+networkpolicy.networking.k8s.io/allow-internal-services   app=churn-api   4m2s
+
+$ kubectl -n churn-mlops logs -l app=churn-api -c api --tail=15
+INFO:churn-api:prediction request_id=drift-simule-13 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39062 - "POST /predict HTTP/1.1" 200 OK
+INFO:churn-api:prediction request_id=drift-simule-14 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39068 - "POST /predict HTTP/1.1" 200 OK
+INFO:churn-api:prediction request_id=drift-simule-15 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39074 - "POST /predict HTTP/1.1" 200 OK
+INFO:churn-api:prediction request_id=drift-simule-16 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39078 - "POST /predict HTTP/1.1" 200 OK
+INFO:churn-api:prediction request_id=drift-simule-17 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39086 - "POST /predict HTTP/1.1" 200 OK
+INFO:churn-api:prediction request_id=drift-simule-18 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39090 - "POST /predict HTTP/1.1" 200 OK
+INFO:churn-api:prediction request_id=drift-simule-19 model=churn_model_8360928fdf494b99a463250582b56d2a.joblib
+INFO:     127.0.0.1:39104 - "POST /predict HTTP/1.1" 200 OK
+INFO:     192.168.49.2:40918 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:48496 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.244.151.136:56038 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.49.2:37044 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:60756 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.49.2:60772 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:57264 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:57308 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:43430 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.49.2:43438 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:56134 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:33148 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:52274 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.49.2:52284 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:49320 - "GET /ready HTTP/1.1" 200 OK
+INFO:     192.168.49.2:55190 - "GET /ready HTTP/1.1" 200 OK
+
+VÉRIFICATIONS RÉUSSIES : {"trainingJobComplete": true, "twoReplicasReady": true, "pvcBound": true, "modelName": "churn_model_v1", "secretInjectedWithoutDisclosure": true, "requiredVersions": true, "predictionsOverService": true, "invalidPayloadRejected": true, "probesReturn503AndReadinessRemovesEndpoints": true, "modelAndLogsSurvivePodRecreation": true, "networkPolicyEnforced": true, "driftReferenceAndSimulatedAlert": true}

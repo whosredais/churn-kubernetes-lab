@@ -1,0 +1,20 @@
+{
+  "/health": [
+    503,
+    {
+      "detail": "[Errno 2] No such file or directory: '/app/registry/current_model.txt'"
+    }
+  ],
+  "/startup": [
+    503,
+    {
+      "detail": "Registry non initialisé : exécuter le Job churn-train."
+    }
+  ],
+  "/ready": [
+    503,
+    {
+      "detail": "[Errno 2] No such file or directory: '/app/registry/current_model.txt'"
+    }
+  ]
+}

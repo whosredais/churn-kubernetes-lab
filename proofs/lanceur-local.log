@@ -1,0 +1,5 @@
+deployment "churn-api" successfully rolled out
+Swagger : http://127.0.0.1:30080/docs (Ctrl+C pour arreter le transfert).
+Forwarding from 127.0.0.1:30080 -> 8000
+Handling connection for 30080
+Handling connection for 30080
