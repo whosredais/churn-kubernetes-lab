@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: churn-api
+  namespace: churn-mlops
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: churn-api
+  template:
+    metadata:
+      labels:
+        app: churn-api
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: churn-volume
+          persistentVolumeClaim:
+            claimName: churn-storage
+      initContainers:
+        - name: prepare-storage
+          image: churn-api:v1
+          imagePullPolicy: Never
+          command: ["python", "-c"]
+          args:
+            - "import os; from pathlib import Path; [(Path('/storage', d).mkdir(exist_ok=True), os.chown('/storage/'+d, 10001, 10001)) for d in ('models', 'registry', 'logs')]"
+          securityContext:
+            runAsUser: 0
+            runAsNonRoot: false
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN]
+          volumeMounts:
+            - name: churn-volume
+              mountPath: /storage
+      containers:
+        - name: api
+          image: churn-api:v1
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: MODEL_NAME
+              valueFrom:
+                configMapKeyRef: {name: churn-config, key: MODEL_NAME}
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef: {name: churn-config, key: LOG_LEVEL}
+            - name: MONITORING_TOKEN
+              valueFrom:
+                secretKeyRef: {name: churn-secret, key: MONITORING_TOKEN}
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          startupProbe:
+            httpGet: {path: /startup, port: http}
+            failureThreshold: 30
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: churn-volume
+              mountPath: /app/models
+              subPath: models
+            - name: churn-volume
+              mountPath: /app/registry
+              subPath: registry
+            - name: churn-volume
+              mountPath: /app/logs
+              subPath: logs

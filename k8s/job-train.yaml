@@ -1,0 +1,67 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: churn-train
+  namespace: churn-mlops
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: churn-train
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: churn-volume
+          persistentVolumeClaim:
+            claimName: churn-storage
+      initContainers:
+        - name: prepare-storage
+          image: churn-api:v1
+          imagePullPolicy: Never
+          command: ["python", "-c"]
+          args:
+            - "import os; from pathlib import Path; [(Path('/storage', d).mkdir(exist_ok=True), os.chown('/storage/'+d, 10001, 10001)) for d in ('models', 'registry', 'logs')]"
+          securityContext:
+            runAsUser: 0
+            runAsNonRoot: false
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN]
+          volumeMounts:
+            - name: churn-volume
+              mountPath: /storage
+      containers:
+        - name: train
+          image: churn-api:v1
+          imagePullPolicy: Never
+          command: ["python", "src/train.py"]
+          envFrom:
+            - configMapRef:
+                name: churn-config
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: churn-volume
+              mountPath: /app/models
+              subPath: models
+            - name: churn-volume
+              mountPath: /app/registry
+              subPath: registry
+            - name: churn-volume
+              mountPath: /app/logs
+              subPath: logs

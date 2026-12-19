@@ -1,0 +1,30 @@
+name: Churn API checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Train and validate the quality gate
+        run: python src/train.py
+      - name: Test API probes, predictions and rejected promotion
+        run: python -m pytest -q --junitxml=reports/tests.xml
+      - name: Save test and training reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: churn-checks
+          path: reports/

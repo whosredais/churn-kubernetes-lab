@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Churn API — Kubernetes MLOps lab",
+    "description": "Exécuter Lab.ps1 Open avant les requêtes. Les jeux d'entrée sont synthétiques.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:30080"}],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{baseUrl}}/health"}},
+    {"name": "Startup", "request": {"method": "GET", "url": "{{baseUrl}}/startup"}},
+    {"name": "Readiness", "request": {"method": "GET", "url": "{{baseUrl}}/ready"}},
+    {"name": "Prédiction — exemple du lab", "request": {
+      "method": "POST", "url": "{{baseUrl}}/predict",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\"tenure_months\":48,\"num_complaints\":0,\"avg_session_minutes\":60,\"plan_type\":\"premium\",\"region\":\"EU\",\"request_id\":\"req-safe\"}", "options": {"raw": {"language": "json"}}}
+    }},
+    {"name": "Prédiction — exemple à risque", "request": {
+      "method": "POST", "url": "{{baseUrl}}/predict",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\"tenure_months\":2,\"num_complaints\":9,\"avg_session_minutes\":5,\"plan_type\":\"basic\",\"region\":\"AF\",\"request_id\":\"req-risk\"}", "options": {"raw": {"language": "json"}}}
+    }}
+  ]
+}
